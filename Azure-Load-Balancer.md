@@ -1,5 +1,3 @@
-# Azure Load Balancer
-
 ## Introduction
 
 ## Scenarios
