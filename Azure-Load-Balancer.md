@@ -13,7 +13,7 @@ Azure Load Balancer operates at **layer 4** of the Open Systems Interconnection 
 ## When (not) to use
 
 1. Increase availability by distributing resources [within](https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-standard-public-zonal-portal) and [across](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal) zones. 
-1. Load balance [internal](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-internal-portal) and [external](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal) traffic to **Azure virtual machines** or other services using **IP adresses**. Not suitable for use with DNS redirection (e.g. for Web Applications)
+1. Load balance [internal](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-internal-portal) and [external](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal) traffic to **Azure virtual machines** or other services using **IP addresses**. Not suitable for use with DNS redirection (e.g. for Web Applications)
 1. Load balancer provides load balancing and port forwarding for specific **TCP or UDP** protocols. Load-balancing rules and inbound NAT rules support TCP and UDP, but not other IP protocols including ICMP.
 1. A load balancer rule can't span two virtual networks. All load balancer frontends and their backend instances must be in a **single virtual network**.
 1. Load Balancer backend pool **can't consist of a Private Endpoint**
