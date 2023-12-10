@@ -31,7 +31,7 @@ Reference: [Azure Application Gateway features](https://learn.microsoft.com/en-u
 1. Session affinity to make sure subsequent traffic from a user session to the same server for processing. This is important in cases where session state is saved locally on the server for a user session.
 1. Secure Sockets Layer (SSL/TLS) termination on frontend. Backend applications do not need be encrypted. 
 1. Build in Web Application Firewall (WAF).
-1. Each tier has different requirements related to IP adresses (public vs private)
+1. Each tier has different requirements related to IP addresses (public vs private)
 
      |                   |   Standard  | Standard V2 |     WAF     |    WAF V2   |
      | ----------------- | ----------- | ----------- | ----------- | ----------- |
@@ -65,20 +65,46 @@ However, you can achieve the same result by blocking all inbound traffic from pu
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/e40732f9-a71c-43fa-ad0f-30e94bf2c1f9)
 
-### 2. Secure Sockets Layer (SSL/TLS) termination
+### 2. Public load balancer
+
+The Application Gateway must have by default minimum one public IP address (for V2 tiers). The traffic is exposed by public IP address as a frontend layer. There could be only one public IP address.
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/63ff427e-e380-48a8-a10e-ee6657e9c1d8)
+
+### 3. Mixed public and private load balancers - multi-tier
+
+In this kind of scenarios it does not make sense very often to use Application Gateway many times. The better solution is to use Application Gateway for the public traffic which is exposed to external world. For internal workloads Azure Load Balancer is better solution.
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/0c43fdea-f145-4e90-82cb-c656d6fed6df)
+
+### 4. Mixed public and private load balancers - single-tier
+
+For mixed scenarios where the same workload is used by both internal and external consumer it is possible to use the same instance of Application Gateway. Application Gateway can have one private and one public IP address configured
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/728acd49-ceb0-43f2-b388-7edf7416c68f)
+
+### 5. Secure Sockets Layer (SSL/TLS) termination
 
 Application gateway supports SSL/TLS termination at the gateway, after which traffic typically flows unencrypted to the backend servers. This feature allows web servers to be unburdened from costly encryption and decryption overhead. But sometimes unencrypted communication to the servers isn't an acceptable option. This can be because of security requirements, compliance requirements, or the application may only accept a secure connection. For these applications, application gateway supports end to end SSL/TLS encryption.
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/2d2d3363-356c-4086-9c9b-2de7b2b37346)
 
-
-### 3. Application Gateway as AKS ingress controller
+### 6. Application Gateway as AKS ingress controller
 
 The Application Gateway Ingress Controller (AGIC) is a Kubernetes application, which makes it possible for [Azure Kubernetes Service (AKS)](https://azure.microsoft.com/services/kubernetes-service/) customers to leverage Azure's native [Application Gateway](https://azure.microsoft.com/services/application-gateway/) L7 load-balancer to expose cloud software to the Internet. AGIC monitors the Kubernetes cluster it's hosted on and continuously updates an Application Gateway, so that selected services are exposed to the Internet.
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/86f9664e-b055-44c4-8efc-4184201766f5)
 
 Reference: [What is Application Gateway Ingress Controller?](https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview)
+
+### 7. Global load balancing
+
+The Application Gateway does NOT support by default balancing the workloads between multiple regions. For this kind of scenarios it is better to use Azure Front Door or Azure Traffic Manager (together with Application Gateway for better security).
+However, because Application Gateway can be configured with IP address or FQDN, there is an option to load balance the traffic around the world using public access points. 
+
+### 8. Outbound traffic
+
+Outbound traffic is not supported by Application Gateway. 
 
 ## References
 
