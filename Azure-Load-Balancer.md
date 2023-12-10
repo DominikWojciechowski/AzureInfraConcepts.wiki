@@ -67,7 +67,7 @@ Azure Standard Load Balancer supports cross-region load balancing enabling geo-r
 
 More details about cross region scenario can be found [here](https://learn.microsoft.com/en-us/azure/load-balancer/cross-region-overview)
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/fd7b3f2a-db99-42e0-b846-7320964f21dd)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/c3391676-b95c-43dd-b2a2-3da7a2b3a6ee)
 
 ### 6. Gateway
 
