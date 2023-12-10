@@ -57,11 +57,20 @@ However, you can achieve the same result by blocking all inbound traffic from pu
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/e40732f9-a71c-43fa-ad0f-30e94bf2c1f9)
 
-### 1. Secure Sockets Layer (SSL/TLS) termination
+### 2. Secure Sockets Layer (SSL/TLS) termination
 
 Application gateway supports SSL/TLS termination at the gateway, after which traffic typically flows unencrypted to the backend servers. This feature allows web servers to be unburdened from costly encryption and decryption overhead. But sometimes unencrypted communication to the servers isn't an acceptable option. This can be because of security requirements, compliance requirements, or the application may only accept a secure connection. For these applications, application gateway supports end to end SSL/TLS encryption.
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/2d2d3363-356c-4086-9c9b-2de7b2b37346)
+
+
+### 3. Application Gateway as AKS ingress controller
+
+The Application Gateway Ingress Controller (AGIC) is a Kubernetes application, which makes it possible for [Azure Kubernetes Service (AKS)](https://azure.microsoft.com/services/kubernetes-service/) customers to leverage Azure's native [Application Gateway](https://azure.microsoft.com/services/application-gateway/) L7 load-balancer to expose cloud software to the Internet. AGIC monitors the Kubernetes cluster it's hosted on and continuously updates an Application Gateway, so that selected services are exposed to the Internet.
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/ae0fc13e-a28d-48e0-a0ef-4999f01d3429)
+
+Reference: [What is Application Gateway Ingress Controller?](https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview)
 
 ## References
 
