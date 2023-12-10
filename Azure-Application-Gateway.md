@@ -40,24 +40,28 @@ Reference: [Azure Application Gateway features](https://learn.microsoft.com/en-u
 
 ## Components
 
+Azure Application Gateway includes a few key components. These components can be configured in your subscription through the Azure portal, Azure CLI, Azure PowerShell, Resource Manager Templates or appropriate alternatives.
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/86bb8810-d5ac-4262-ba7c-aaac97008f02)
+
 ## Scenarios
 
 ### 1. Private load balancer
 
 To use Application Gateway as an internal load balancer for web traffic you can use **Standard** tiers (Standard, WAF)
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/9a4ea06f-f0a8-4e5c-b016-75ac06a0334c)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/df4ff9c6-0a90-4545-a3c9-d5502471bf3e)
 
 For V2 tiers (Standard V2, WAF V2) you cannot use only private IP. For this tier public IP is required. Additionally, there could be a private IP added but it is optional.
 However, you can achieve the same result by blocking all inbound traffic from public in NSG - [Link to details](https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-faq#how-do-i-use-application-gateway-v2-with-only-a-private-frontend-ip-address)
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/23c05b25-8ba0-4fb6-9795-94a4c24cc520)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/e40732f9-a71c-43fa-ad0f-30e94bf2c1f9)
 
 ### 1. Secure Sockets Layer (SSL/TLS) termination
 
 Application gateway supports SSL/TLS termination at the gateway, after which traffic typically flows unencrypted to the backend servers. This feature allows web servers to be unburdened from costly encryption and decryption overhead. But sometimes unencrypted communication to the servers isn't an acceptable option. This can be because of security requirements, compliance requirements, or the application may only accept a secure connection. For these applications, application gateway supports end to end SSL/TLS encryption.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/43fcb2ae-0764-4090-b7a0-1e5f15a954b6)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/2d2d3363-356c-4086-9c9b-2de7b2b37346)
 
 ## References
 
