@@ -10,7 +10,8 @@ Azure Load Balancer operates at **layer 4** of the Open Systems Interconnection 
 1. A load balancer rule can't span two virtual networks. All load balancer frontends and their backend instances must be in a **single virtual network**.
 1. Load Balancer backend pool **can't consist of a Private Endpoint**
 1. Configure [outbound connectivity](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-outbound-connections) for Azure virtual machines. But it is recommended to use [NAT gateway](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview) for outbound traffic. 
-
+1. One Virtual Machine (NIC) can have only one internal and one external backend pool (one internal and one external load balancer)
+1. Session persistence is based on IP and protocol (possible options are: None, Client IP, Client IP and Protocol)
 
 ## Components
 
@@ -22,10 +23,9 @@ Azure Load Balancer includes a few key components. These components can be confi
 2. Backend pool - The group of virtual machines or instances in a virtual machine scale set that is serving the incoming request. To scale cost-effectively to meet high volumes of incoming traffic, computing guidelines generally recommend adding more instances to the backend pool.
 3. Health probes - A health probe is used to determine the health status of the instances in the backend pool. 
 4. Load Balancer inbound rules - A load balancer rule is used to define how incoming traffic is distributed to all the instances within the backend pool. A load-balancing rule maps a given frontend IP configuration and port to multiple backend IP addresses and ports. Load Balancer rules are for inbound traffic only. 
-   * High Availability Ports - This rule enables a single rule to load-balance all TCP and UDP flows that arrive on all ports of an internal Standard Load Balancer.
+   * High Availability Ports - This rule enables a single rule to load-balance all TCP and UDP flows that arrive on all ports of an internal Standard Load Balancer. 
 5. Inbound NAT rules - An inbound NAT rule forwards incoming traffic sent to frontend IP address and port combination. The traffic is sent to a specific virtual machine or instance in the backend pool. Port forwarding is done by the same hash-based distribution as load balancing.
 6. Outbound rules - An outbound rule configures outbound Network Address Translation (NAT) for all virtual machines or instances identified by the backend pool. This rule enables instances in the backend to communicate (outbound) to the internet or other endpoints.
-7. Load balance TCP and UDP flow on **all ports simultaneously using [HA ports](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-ha-ports-overview).** The HA ports load-balancing rules help you with critical scenarios, such as **high availability** and **scale for network virtual appliances (NVAs)** inside virtual networks. The feature can also help when a large number of ports must be load-balanced.
 
 ## Scenarios
 
@@ -39,16 +39,22 @@ An **internal (or private) load balancer** is used where private IPs are needed 
 
 A **public load balancer** can provide outbound connections for virtual machines (VMs) inside your virtual network. These connections are accomplished by translating their private IP addresses to public IP addresses. Public Load Balancers are used to load balance internet traffic to your VMs.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/95a2f10d-be93-49ed-8ea7-f59643f731ac)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/d5497270-1ab9-46ee-b93d-67b846890f43)
 
-### 3. Mixed public and private load balancers
+### 3. Mixed public and private load balancers - multi-tier
 
 The load balancer can be internal (private) or external (public) type. There could be multiple frontend configurations but all of them must be the same type.
-They can be use both in the scenario of balancing multi-tier applications by using both public and internal Load Balancer
+Both together can be used in a multi-tier application balancing scenario, using both public and internal Load Balancers operating on different layers:
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/257e7e1c-d122-480c-8102-7de8c46bad2c)
 
-### 4. Global load balancer
+### 4. Mixed public and private load balancers - single-tier
+
+It is possible to use both types of load balancers for one application. In such a case, external and internal traffic to the same application can be managed by another instance of the load balancer. This allows for a more flexible configuration using other configurations and rules. The limitation is that a Virtual Machine can have a one private and one public load balancer connected (as it can be part of one internal and one external backend pool).
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/f40a4a01-3e2e-4c1d-b18e-b97b72720108)
+
+### 5. Global load balancer
 
 Azure Standard Load Balancer supports cross-region load balancing enabling geo-redundant High Availability scenarios such as:
    * Incming traffic originating from multiple regions.
@@ -59,13 +65,36 @@ Azure Standard Load Balancer supports cross-region load balancing enabling geo-r
    * Client IP preservation
    * Build on existing load balancer solution with no learning curve
 
-
-
 More details about cross region scenario can be found [here](https://learn.microsoft.com/en-us/azure/load-balancer/cross-region-overview)
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/0ec01904-c61d-4d60-b022-ea7124d32018)
 
+### 6. Gateway
+
+Gateway Load Balancer is a SKU of the Azure Load Balancer portfolio catered for high performance and high availability scenarios with third-party Network Virtual Appliances (NVAs). With the capabilities of Gateway Load Balancer, you can easily deploy, scale, and manage NVAs.
+
+You can insert appliances transparently for different kinds of scenarios such as:
+
+* Firewalls
+* Advanced packet analytics
+* Intrusion detection and prevention systems
+* Traffic mirroring
+* DDoS protection
+* Custom appliances
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/be73e797-766a-4cd3-a5b4-a20fc4cc58b4)
+
+### 7. Outbound trafic
+
+In a situation where we only use internal traffic, but when our workloads must connect to external systems via internet, we need a public IP address that will be visible to external services. This can be achieved by creating a public load balancer with a public IP address and configured outbound rules.
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/4fae8bf9-3ae7-415e-b025-c9155a6c0a03)
+
+An alternative is to use [NAT gateway](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview) for outbound traffic
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/4f8ce5d0-1001-42a4-8f82-b62bd7618986)
+
 ## References
 
 1. [Microsoft - Load Balancer product overview](https://azure.microsoft.com/en-us/products/load-balancer)
-2. [Microsoft Learn - Load Balancer documentation](https://learn.microsoft.com/en-us/azure/load-balancer/)
+2. [Microsoft Learn - Load Balancer documentation](https://learn.microsoft.com/en-us/azure/load-balancer)
