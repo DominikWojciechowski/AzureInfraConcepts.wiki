@@ -68,7 +68,7 @@ Application gateway supports SSL/TLS termination at the gateway, after which tra
 
 The Application Gateway Ingress Controller (AGIC) is a Kubernetes application, which makes it possible for [Azure Kubernetes Service (AKS)](https://azure.microsoft.com/services/kubernetes-service/) customers to leverage Azure's native [Application Gateway](https://azure.microsoft.com/services/application-gateway/) L7 load-balancer to expose cloud software to the Internet. AGIC monitors the Kubernetes cluster it's hosted on and continuously updates an Application Gateway, so that selected services are exposed to the Internet.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/ae0fc13e-a28d-48e0-a0ef-4999f01d3429)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/86f9664e-b055-44c4-8efc-4184201766f5)
 
 Reference: [What is Application Gateway Ingress Controller?](https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview)
 
