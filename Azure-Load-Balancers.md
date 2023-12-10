@@ -56,7 +56,7 @@
         </tr>
         <tr>
             <td>Session affinity</td>
-            <td>YES (None, Client IP, Client IP & Port)</td>
+            <td>YES (None, Client IP, Client IP & Protocol)</td>
             <td>YES</td>
             <td>YES</td>
             <td> - </td>
