@@ -105,3 +105,34 @@
         </tr>
     </tbody>
 </table>
+
+## References
+
+
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Load Balancer</th>
+            <th>Application Gateway</th>
+            <th>Front Door</th>
+            <th>Trafic Manager</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Notes</td>
+            <td><a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Load-Balancer">Azure Load Balancer</a></td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Labs</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+    </tbody>
+</table>
