@@ -17,7 +17,7 @@ Azure Load Balancer operates at **layer 4** of the Open Systems Interconnection 
 
 Azure Load Balancer includes a few key components. These components can be configured in your subscription through the Azure portal, Azure CLI, Azure PowerShell, Resource Manager Templates or appropriate alternatives.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/15730637-e299-4cb7-a489-6d5d6779d1dd)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/58d246a6-9736-4b6d-a487-6232edf7dbfc)
 
 1. Frontend IP configuration - The IP address of your Azure Load Balancer. It's the point of contact for clients. These IP addresses can be either public or private IP address.
 2. Backend pool - The group of virtual machines or instances in a virtual machine scale set that is serving the incoming request. To scale cost-effectively to meet high volumes of incoming traffic, computing guidelines generally recommend adding more instances to the backend pool.
@@ -33,26 +33,26 @@ Azure Load Balancer includes a few key components. These components can be confi
 
 An **internal (or private) load balancer** is used where private IPs are needed at the frontend only. Internal load balancers are used to load balance traffic inside a virtual network. A load balancer frontend can be accessed from an on-premises network in a hybrid scenario.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/5b604b27-9d77-41b7-8cee-ad3aaa3ea5fc)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/d6eafe84-a10e-4eef-a453-c2013f930333)
 
 ### 2. Public load balancer
 
 A **public load balancer** can provide outbound connections for virtual machines (VMs) inside your virtual network. These connections are accomplished by translating their private IP addresses to public IP addresses. Public Load Balancers are used to load balance internet traffic to your VMs.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/d5497270-1ab9-46ee-b93d-67b846890f43)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/dd738f2f-1bd7-4066-aadd-67d96f5f7005)
 
 ### 3. Mixed public and private load balancers - multi-tier
 
 The load balancer can be internal (private) or external (public) type. There could be multiple frontend configurations but all of them must be the same type.
 Both together can be used in a multi-tier application balancing scenario, using both public and internal Load Balancers operating on different layers:
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/257e7e1c-d122-480c-8102-7de8c46bad2c)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/b0f1d990-a56d-4f2f-b3ed-d6652427b97f)
 
 ### 4. Mixed public and private load balancers - single-tier
 
 It is possible to use both types of load balancers for one application. In such a case, external and internal traffic to the same application can be managed by another instance of the load balancer. This allows for a more flexible configuration using other configurations and rules. The limitation is that a Virtual Machine can have a one private and one public load balancer connected (as it can be part of one internal and one external backend pool).
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/f40a4a01-3e2e-4c1d-b18e-b97b72720108)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/ca8a26bd-af10-44e4-8d84-05ec22995f1e)
 
 ### 5. Global load balancer
 
@@ -67,7 +67,7 @@ Azure Standard Load Balancer supports cross-region load balancing enabling geo-r
 
 More details about cross region scenario can be found [here](https://learn.microsoft.com/en-us/azure/load-balancer/cross-region-overview)
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/0ec01904-c61d-4d60-b022-ea7124d32018)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/fd7b3f2a-db99-42e0-b846-7320964f21dd)
 
 ### 6. Gateway
 
@@ -82,17 +82,17 @@ You can insert appliances transparently for different kinds of scenarios such as
 * DDoS protection
 * Custom appliances
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/be73e797-766a-4cd3-a5b4-a20fc4cc58b4)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/726c9d55-31b3-42a5-814c-17210b2182be)
 
 ### 7. Outbound trafic
 
 In a situation where we only use internal traffic, but when our workloads must connect to external systems via internet, we need a public IP address that will be visible to external services. This can be achieved by creating a public load balancer with a public IP address and configured outbound rules.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/4fae8bf9-3ae7-415e-b025-c9155a6c0a03)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/135aca9f-cb44-47e0-9fd7-2f83334f699b)
 
 An alternative is to use [NAT gateway](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview) for outbound traffic
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/4f8ce5d0-1001-42a4-8f82-b62bd7618986)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/3a8629f3-2c9f-4ee0-b4de-447da532ecb3)
 
 ## References
 
