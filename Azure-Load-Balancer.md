@@ -2,6 +2,14 @@
 
 Azure Load Balancer operates at **layer 4** of the Open Systems Interconnection (OSI) model. It's the single point of contact for clients. Load balancer distributes inbound flows that arrive at the load balancer's front end to backend pool instances. These flows are according to configured load-balancing rules and health probes. The backend pool instances can be Azure Virtual Machines or instances in a Virtual Machine Scale Set.
 
+## Features
+
+1. Load balance internal (Private) and external (public) traffic
+2. Load balance regional and global workloads
+3. Gateway Load Balancer - designed for NVAs
+4. HA ports - for high performance by enabling all TCP and UDP flows on all ports simultaneously
+4. Secure by default - built on the zero trust network security model
+
 ## When (not) to use
 
 1. Increase availability by distributing resources [within](https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-standard-public-zonal-portal) and [across](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal) zones. 
