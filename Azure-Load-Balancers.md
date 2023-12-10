@@ -123,7 +123,7 @@
         <tr>
             <td>Notes</td>
             <td><a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Load-Balancer">Azure Load Balancer</a></td>
-            <td> - </td>
+            <td><a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Application-Gateway">Azure Application Gateway</a></td>
             <td> - </td>
             <td> - </td>
         </tr>
