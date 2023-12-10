@@ -25,6 +25,12 @@ Reference: [Azure Application Gateway features](https://learn.microsoft.com/en-u
 
 ## When (not) to use
 
+1. Regional - use only for workloads in one region.
+1. Designed for web applications (based on HTTP/HTTPs/HTTP2 protocols). Not recommended to use for others workloads such as databases, FTPs, etc.
+1. Multiple components for traffic management based on rules (URL based routing, multiple-site hostin, redirection, rewrite).
+1. Session affinity to make sure subsequent traffic from a user session to the same server for processing. This is important in cases where session state is saved locally on the server for a user session.
+1. Secure Sockets Layer (SSL/TLS) termination on frontend. Backend applications do not need be encrypted. 
+1. Build in Web Application Firewall (WAF).
 1. Each tier has different requirements related to IP adresses (public vs private)
 
      |                   |   Standard  | Standard V2 |     WAF     |    WAF V2   |
@@ -37,6 +43,8 @@ Reference: [Azure Application Gateway features](https://learn.microsoft.com/en-u
    - Standard V2 / WAF 2  - Public _OR_ Both
 
    Reference: [Comparision between v1 SKU and v2 SKU](https://learn.microsoft.com/en-us/azure/application-gateway/overview-v2#feature-comparison-between-v1-sku-and-v2-sku)
+1. Optimized ingress controller for Azure Kubernetes Services (AKS) with Application Gateway Ingress Controller (AGIC).
+1. Connection draining - Connection draining helps you achieve graceful removal of backend pool members during planned service updates or problems with backend health. Once enabled, the application gateway ensures all deregistering instances of a backend pool don't receive any new requests while allowing existing requests to complete within a configured time limit. 
 
 ## Components
 
