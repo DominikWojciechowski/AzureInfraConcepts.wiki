@@ -52,6 +52,16 @@ Azure Application Gateway includes a few key components. These components can be
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/88d342a1-0016-49c8-a7e2-312089f3f671)
 
+1. Frontend IP configuration - The IP address of your Application Gateway. It's the point of contact for clients. These IP addresses must be public and private IP address as optional.
+2. Backend pool - The group of virtual machines, instances in a virtual machine scale set, Web Applications or other services configured by IP address or FQDN that is serving the incoming request. 
+3. Rules - A application gateway rule is used to define how incoming traffic is distributed to all the instances within the backend pool. A load-balancing rule maps a given frontend IP configuration and listener to backend pool.
+4. Listener - A listener is a logical entity that checks for incoming connection requests by using the port, protocol, host, and IP address. When you configure the listener, you must enter values for these that match the corresponding values in the incoming request on the gateway.
+5. Backend setting - Configuration for connection between listener and backend pool.
+6. Health probes - A health probe is used to determine the health status of the instances in the backend pool.
+7. SSL settings - SSL policies used by listners for TLS/SSL connections.
+8. Rewrites - A rewrite rules are usied to translate URLs, query string parameters as well as modify request and response headers. It also allows to add conditions to ensure that the URL or the specified headers are rewritten only when certain conditions are met. 
+9. WAF - Web Application Firewall - Azure Web Application Firewall (WAF) on Azure Application Gateway provides centralized protection of web applications from common exploits and vulnerabilities. Web applications are increasingly targeted by malicious attacks that exploit commonly known vulnerabilities. SQL injection and cross-site scripting are among the most common attacks.
+
 ## Scenarios
 
 ### 1. Private load balancer
