@@ -25,7 +25,7 @@ Azure Load Balancer operates at **layer 4** of the Open Systems Interconnection 
 
 Azure Load Balancer includes a few key components. These components can be configured in your subscription through the Azure portal, Azure CLI, Azure PowerShell, Resource Manager Templates or appropriate alternatives.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/58d246a6-9736-4b6d-a487-6232edf7dbfc)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/4f699594-d311-48eb-a810-999e468feabf)
 
 1. Frontend IP configuration - The IP address of your Azure Load Balancer. It's the point of contact for clients. These IP addresses can be either public or private IP address.
 2. Backend pool - The group of virtual machines or instances in a virtual machine scale set that is serving the incoming request. To scale cost-effectively to meet high volumes of incoming traffic, computing guidelines generally recommend adding more instances to the backend pool.
