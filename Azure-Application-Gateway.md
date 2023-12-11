@@ -116,6 +116,22 @@ However, because Application Gateway can be configured with IP address or FQDN, 
 
 Outbound traffic is not supported by Application Gateway. 
 
+### 9. Host multiple sites by separated DNS addresses
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/385695e4-1c9e-4174-a8e1-9c35728cec59)
+
+You can use the Azure portal to configure the [hosting of multiple web sites](https://learn.microsoft.com/en-us/azure/application-gateway/multiple-site-overview) when you create an [application gateway](https://learn.microsoft.com/en-us/azure/application-gateway/overview). 
+
+### 10. Host multiple sites by route URL
+
+You can use the the same Application Gateway instance and same DNS adress to configure multiple [URL path-based routing rules](https://learn.microsoft.com/en-us/azure/application-gateway/url-route-overview). It allows to have one site url for multiple sub-sites. 
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/d056bc97-f394-4597-9e52-f15c92e1ed4e)
+
+### 11. Redirect web traffic
+
+Application Gateway allows to redirect the traffic to another listener or external site.
+
 ## References
 
 1. [Microsoft - Application Gateway product overview](https://azure.microsoft.com/en-us/products/application-gateway)
