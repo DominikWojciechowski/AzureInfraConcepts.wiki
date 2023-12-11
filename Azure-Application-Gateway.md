@@ -50,7 +50,7 @@ Reference: [Azure Application Gateway features](https://learn.microsoft.com/en-u
 
 Azure Application Gateway includes a few key components. These components can be configured in your subscription through the Azure portal, Azure CLI, Azure PowerShell, Resource Manager Templates or appropriate alternatives.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/86bb8810-d5ac-4262-ba7c-aaac97008f02)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/88d342a1-0016-49c8-a7e2-312089f3f671)
 
 ## Scenarios
 
