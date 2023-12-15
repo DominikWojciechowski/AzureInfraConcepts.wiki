@@ -19,12 +19,13 @@ Azure Traffic Manager is a DNS-based traffic load balancer. This service allows 
 ## When (not) to use
 
 1. All backend services must be **public**. You cannot use it for private services. 
+1. Supports Azure Native services but also other on-prem or other clouds endpoints.
 
 ## Components
 
 Azure Traffic Manager includes a few key components. These components can be configured in your subscription through the Azure portal, Azure CLI, Azure PowerShell, Resource Manager Templates or appropriate alternatives.
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/dc88f512-a964-49b8-ae93-0facd48ace1d)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/ba264e94-ed2e-4a7f-b3da-611b0cebf5a8)
 
 1. DNS Name - Public DNS name to access Traffic Manager from the internet
 2. Endpoints - Specifies target endpoints with routing parameters
