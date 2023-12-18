@@ -1,5 +1,13 @@
 # Testing
 
+## Source Code
+
+[GitHub Repository Link](https://github.com/DominikWojciechowski/AzureInfraConcepts/tree/main/Networking/LoadBalancers)
+
+## Architecture
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/ece73767-6f0f-4847-8fbb-08595da8b049)
+
 ## Latency testing
 
 Assumptions
