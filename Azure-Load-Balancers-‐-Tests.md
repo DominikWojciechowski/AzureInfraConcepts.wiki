@@ -6,7 +6,7 @@
 
 ## Architecture
 
-![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/ece73767-6f0f-4847-8fbb-08595da8b049)
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/70496e17-40c6-4b34-987d-ebf09fc8bcfc)
 
 ## Latency testing
 
