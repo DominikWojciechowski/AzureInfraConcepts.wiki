@@ -47,6 +47,20 @@ The costly connections establishment is happening only between client and edge. 
 
 ![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/bd30a459-55ec-4a54-83aa-03658a20bcfc)
 
+### 2. Public load balancer
+
+Azure Front Door supports a lot of different types of services as origin/backend services from Azure (Storage (blob, classic, static), Cloud Service, App Service, Static Web App, API Management, Application Gateway, Public IP adress, Azure Spring Apps, Container Instances, Container Apps, Custom) but also on-premisses or other clouds by using IP address or FQDN. 
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/9831eff5-87f1-4615-b57a-69ffb9aceec9)
+
+### 3. Private load balancer
+
+Azure Front Door Premium can connect to your origin using Private Link. Origin service can be hosted in a virtual network or hosted as a PaaS service such as Azure Web App or Azure Storage. Private Link removes the need for your origin to be accessed publicly.
+
+[Azure Private Link](https://learn.microsoft.com/en-us/azure/private-link/private-link-overview) enables to access Azure PaaS services and services hosted in Azure over a private endpoint in virtual network. Traffic between virtual network and the service goes over the Microsoft backbone network, eliminating exposure to the public Internet.
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/4c21dc67-979b-42e9-82f4-755cea6f8053)
+
 ## References
 
 1. [Microsoft - Front Door product overview](https://azure.microsoft.com/en-us/products/frontdoor)
