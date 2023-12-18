@@ -8,7 +8,7 @@
             <th>Load Balancer</th>
             <th>Application Gateway</th>
             <th>Front Door</th>
-            <th>Trafic Manager</th>
+            <th>Traffic Manager</th>
         </tr>
     </thead>
     <tbody>
@@ -116,7 +116,7 @@
             <th>Load Balancer</th>
             <th>Application Gateway</th>
             <th>Front Door</th>
-            <th>Trafic Manager</th>
+            <th>Traffic Manager</th>
         </tr>
     </thead>
     <tbody>
@@ -124,8 +124,8 @@
             <td>Notes</td>
             <td><a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Load-Balancer">Azure Load Balancer</a></td>
             <td><a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Application-Gateway">Azure Application Gateway</a></td>
-            <td> - </td>
-            <td> - </td>
+            <td><a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Front-Door">Azure Front Door</a></td>
+            <td><a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Traffic-Manager">Azure Traffic Manager</a></td>
         </tr>
         <tr>
             <td>Labs</td>
