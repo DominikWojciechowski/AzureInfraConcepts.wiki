@@ -106,8 +106,19 @@
     </tbody>
 </table>
 
-## References
+## All Load Balancers on one diagram - How to combine them
 
+Below diagram shows possible options of combining all load balancer services available in Azure:
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/f0cecc8f-6b8a-4b0a-9ee8-fd8e5f8242db)
+
+However, it is not recommended to use all of them in most of the systems. Depends on the business case you have to select the one or more fit for purpose. The below diagram will help you to make a right decision:
+
+![image](https://github.com/DominikWojciechowski/AzureInfraConcepts/assets/98696373/6338ec2f-4bec-4d28-b5db-d4d5b6207f61)
+
+> Reference: [Load-balancing options](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview)
+
+## References
 
 <table>
     <thead>
