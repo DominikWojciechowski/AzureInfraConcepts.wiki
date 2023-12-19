@@ -378,10 +378,7 @@ However, it is not recommended to use all of them in most of the systems. Depend
         </tr>
         <tr>
             <td>Labs</td>
-            <td> - </td>
-            <td> - </td>
-            <td> - </td>
-            <td> - </td>
+            <td colspan=4> <a href="https://github.com/DominikWojciechowski/AzureInfraConcepts/wiki/Azure-Load-Balancers-%E2%80%90-Tests">TESTS</a></td>
         </tr>
     </tbody>
 </table>
