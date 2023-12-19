@@ -103,6 +103,34 @@
             <td>YES</td>
             <td> - </td>
         </tr>
+ <tr>
+            <td>Frontend</td>
+            <td>IP Address (One or many Public OR one or many Private)</td>
+            <td>IP Address (One Public, Optionally one private</td>
+            <td>DNS Name (One)</td>
+            <td>DNS Name (One or many)</td>
+        </tr>
+        <tr>
+            <td>Backend</td>
+            <td> - Private/Public IP Address or NIC - Azure Virtual Machines or instances in a Virtual Machine Scale Set</td>
+            <td> - Private/Public IP Address<br> - FQDN<br> - VM<br> - VM Scale Set<br> - App Service</td>
+            <td> - Azure Endpoint (Cloud service, App Service, App Service slot, Public IP address)<br> - External Endpoint (FQDN or IP + Location)<br> - Nested Endpoint (Other Traffic Manager profile)</td>
+            <td> - Public IP address<br> - Application Gateway<br> - Cloud Service<br> - App Service<br> - Static Web App<br> - API Management<br> - Storage (blob, classic, static) - Container Instances<br> - Container Apps<br> - Azure Spring Apps<br> - Custom</td>
+        </tr>
+         <tr>
+            <td>Use for external/public services</td>
+            <td>Yes - Public IP</td>
+            <td>Yes - Public IP by default</td>
+            <td>Yes - Any DNS based service</td>
+            <td>Yes - Any DNS/IP based service</td>
+        </tr>
+        <tr>
+            <td>Use for internal/private services</td>
+            <td>Yes - Private IP</td>
+            <td>Yes - In combination with Public IP (to make it only private access to public IP address must be restricted with NSG)</td>
+            <td>No</td>
+            <td>No</td>
+        </tr>
     </tbody>
 </table>
 
