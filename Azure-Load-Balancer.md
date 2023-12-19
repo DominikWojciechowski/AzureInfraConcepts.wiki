@@ -4,11 +4,14 @@ Azure Load Balancer operates at **layer 4** of the Open Systems Interconnection 
 
 ## Features
 
-1. Load balance internal (Private) and external (public) traffic
-2. Load balance regional and global workloads
-3. Gateway Load Balancer - designed for NVAs
-4. HA ports - for high performance by enabling all TCP and UDP flows on all ports simultaneously
-4. Secure by default - built on the zero trust network security model
+1. Load balance [internal](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-internal-portal) and [external](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal) traffic to Azure virtual machines.
+1. Increase availability by distributing resources [within](https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-standard-public-zonal-portal) and [across](https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal) zones.
+1. Load balance regional and global workloads
+1. Gateway Load Balancer - designed for NVAs
+1. HA ports - for high performance by enabling all TCP and UDP flows on all ports simultaneously
+1. Secure by default - built on the zero trust network security model
+1. Configure [outbound connectivity](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-outbound-connections) for Azure virtual machines.
+1. Employ [port forwarding](https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-port-forwarding-portal) to access virtual machines in a virtual network by public IP address and port.
 
 ## When (not) to use
 
