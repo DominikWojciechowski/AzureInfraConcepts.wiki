@@ -134,6 +134,216 @@
     </tbody>
 </table>
 
+## Pricing
+
+NOTE: The given costs are only indicative to show the differences and are based on pricing as of December 1, 2023 for the West Europe region.
+
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Load Balancer</th>
+            <th>Application Gateway</th>
+            <th>Application Gateway + WAF</th>
+            <th>Traffic Manager</th>
+            <th>Front Door</th>
+            <th>Front Door + WAF</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Pricing Details</td>
+            <td>[LINK](https://azure.microsoft.com/en-us/pricing/details/load-balancer/)</td>
+            <td>[LINK](https://azure.microsoft.com/en-us/pricing/details/application-gateway/)</td>
+            <td>[LINK](https://azure.microsoft.com/en-us/pricing/details/application-gateway/)</td>
+            <td>[LINK](https://azure.microsoft.com/en-us/pricing/details/traffic-manager/)</td>
+            <td>[LINK](https://azure.microsoft.com/en-us/pricing/details/frontdoor/)</td>
+            <td>[LINK](https://azure.microsoft.com/en-us/pricing/details/frontdoor/)</td>
+        </tr>
+        <tr>
+            <td>Tier for calculation</td>
+            <td>Standard</td>
+            <td>Standard V2</td>
+            <td>Standard V2 + WAF</td>
+            <td> - </td>
+            <td>Standard</td>
+            <td>Premium + WAF + Private Link</td>
+        </tr>
+        <tr>
+            <td>Frontend</td>
+            <td> - Public IP Address - $2.63</td>
+            <td> - Public IP Address - $2.63</td>
+            <td> - Public IP Address - $2.63</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Backend</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Health Checks</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - $0.36/endpoint/month (Basic for Azure) </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Fixed</td>
+            <td> - </td>
+            <td> - $0.26/gateway/hour<br> - $0.008/unit/hour</td>
+            <td> - $0.468/gateway/hour<br> - $0.0144/unit/hour</td>
+            <td> - </td>
+            <td> - $35/month</td>
+            <td> - $330/month</td>
+        </tr>
+        <tr>
+            <td>Requests</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - $0.54/million/month DNS queries (First 1 billion)<br> - $0.375/million/month DNS queries (Over 1 billion)</td>
+            <td> - $0.009/10k requests </td>
+            <td> - $0.015/10k requests (with WAF and Private Link)</td>
+        </tr>
+        <tr>
+            <td>Rules</td>
+            <td> - $0.01/rule/hour * First 5 rules $0.025/hour<br> - NAT rules are free</td>
+            <td> Free  </td>
+            <td> Free  </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Data processed</td>
+            <td> - $0.005/GB</td>
+            <td> Free </td>
+            <td> Free </td>
+            <td> - </td>
+            <td> - $0.083/GB (Edge to Client)<br> - $0.02/GB (Edge to Origin) <br> * Costs depends on Zone</td>
+            <td> - $0.083/GB (Edge to Client)<br> - $0.02/GB (Edge to Origin) <br> * Costs depends on Zone</td>
+        </tr>
+    </tbody>
+</table>
+
+### Example calculation
+
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th></th>
+            <th>Load Balancer</th>
+            <th>Application Gateway</th>
+            <th>Application Gateway + WAF</th>
+            <th>Traffic Manager</th>
+            <th>Front Door</th>
+            <th>Front Door + WAF</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Tier for calculation</td>
+            <td> </td>
+            <td>Standard</td>
+            <td>Standard V2</td>
+            <td>Standard V2 + WAF</td>
+            <td> - </td>
+            <td>Standard</td>
+            <td>Premium + WAF + Private Link</td>
+        </tr>
+        <tr>
+            <td>Frontend</td>
+            <td>1 x Public IP address</td>
+            <td>$ 2.63</td>
+            <td>$ 2.63</td>
+            <td>$ 2.63</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Backend</td>
+            <td>2 x VM</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Health Checks</td>
+            <td>1 x Health Check</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td>$ 0.36</td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Fixed</td>
+            <td>1 x Instance / 24h / 1MB/s</td>
+            <td> - </td>
+            <td>$ 195,64</td>
+            <td>$ 352,15</td>
+            <td> - </td>
+            <td>$ 35 </td>
+            <td>$ 330</td>
+        </tr>
+        <tr>
+            <td>Requests</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td>$ 1.62</td>
+            <td>$ 2.33</td>
+            <td>$ 3.89</td>
+        </tr>
+        <tr>
+            <td>Rules</td>
+            <td> - </td>
+            <td> $18.25 </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+        </tr>
+        <tr>
+            <td>Data processed</td>
+            <td> - </td>
+            <td>$ 3.09</td>
+            <td> - </td>
+            <td> - </td>
+            <td> - </td>
+            <td>$ 63.65</td>
+            <td>$ 63.65</td>
+        </tr>
+        <tr>
+            <td><b>SUM<b/></td>
+            <td> </td>
+            <td><b>$ 23.97<b/></td>
+            <td><b>$ 198.27<b/></td>
+            <td><b>$ 354,78<b/></td>
+            <td><b>$ 1.98<b/></td>
+            <td><b>$ 100.98<b/></td>
+            <td><b>$ 397.54<b/></td>
+        </tr>
+    </tbody>
+</table>
+
 ## All Load Balancers on one diagram - How to combine them
 
 Below diagram shows possible options of combining all load balancer services available in Azure:
