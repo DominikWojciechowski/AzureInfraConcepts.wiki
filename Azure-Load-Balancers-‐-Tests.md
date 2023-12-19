@@ -139,21 +139,21 @@ Assumptions
         </tr>
  <tr>
             <td>Front Door - EU Only</td>
-            <td>368.7</td>
-            <td>20.64</td>
-            <td>28.05</td>
-            <td>9 000.36</td>
-            <td>51.37</td>
-            <td>77.11</td>
+            <td>36.48</td>
+            <td>3.37</td>
+            <td>30.66</td>
+            <td>267.38</td>
+            <td>46.06</td>
+            <td>62.64</td>
         </tr>
 <tr>
             <td>Front Door - US Only</td>
-            <td>112.6</td>
-            <td>100.79</td>
-            <td>107.45</td>
-            <td>230.27</td>
-            <td>116.01</td>
-            <td>131.9</td>
+            <td>140.42</td>
+            <td>3.09</td>
+            <td>109.53</td>
+            <td>2 290</td>
+            <td>136.44</td>
+            <td>211.09</td>
         </tr>
     </tbody>
 </table>
