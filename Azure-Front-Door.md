@@ -21,6 +21,7 @@ Azure Front Door is Microsoft’s modern cloud Content Delivery Network (CDN) th
 
 1. Improve latency from many locations around the world - Leverage over [118 edge locations](https://learn.microsoft.com/en-us/azure/frontdoor/edge-locations-by-region) across 100 metro cities connected to Azure using a private enterprise-grade WAN and improve latency for apps by up to 3 times.
 2. Global solution, do not make sense for most of the local scenarios
+3. Secure applications with SSL and WAF on edge side. The backend stay private using Private Endpoint. 
 
 ## Components
 
